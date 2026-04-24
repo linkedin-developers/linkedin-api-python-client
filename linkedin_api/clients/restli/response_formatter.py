@@ -74,10 +74,11 @@ class CollectionResponseFormatter(BaseResponseFormatter[CollectionResponse]):
                 paging.get("start", None),
                 paging.get("count", None),
                 paging.get("total", None),
+                paging.get("nextPageToken", None),
             )
             if paging
             else Paging(),
-            metadata=getattr(json_data, "metadata", None),
+            metadata=json_data.get("metadata", None),
         )
 
 
