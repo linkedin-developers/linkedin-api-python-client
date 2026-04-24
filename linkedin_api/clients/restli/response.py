@@ -10,6 +10,7 @@ class Paging:
         start: Optional[int] = None,
         count: Optional[int] = None,
         total: Optional[int] = None,
+        next_page_token: Optional[str] = None,
     ):
         self.start = start
         """
@@ -24,6 +25,12 @@ class Paging:
         self.total = total
         """
         The total number of results available.
+        """
+
+        self.next_page_token = next_page_token
+        """
+        An opaque cursor string for cursor-based pagination, returned by versioned APIs (202404+).
+        Pass this value as the `pageToken` query parameter to retrieve the next page.
         """
 
 
