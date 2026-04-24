@@ -30,7 +30,7 @@ def decode(value: str) -> Union[Dict[str, Any], List[Any], str]:
     Returns:
         Union[Dict[str,Any], List[Any], str]: The decoded value
     """
-    return __internal_decode(value, False)
+    return _internal_decode(value, False)
 
 
 def reduced_decode(value: str) -> Union[Dict[str, Any], List[Any], str]:
@@ -43,10 +43,10 @@ def reduced_decode(value: str) -> Union[Dict[str, Any], List[Any], str]:
     Returns:
         Union[Dict[str,Any], List[Any], str]: The decoded value
     """
-    return __internal_decode(value, True)
+    return _internal_decode(value, True)
 
 
-def __validateSuffix(restli_encoded_str: str, suffix: str):
+def _validateSuffix(restli_encoded_str: str, suffix: str):
     """
     Validates that the input restli_encoded_str has the expected suffix at the end
     """
@@ -56,7 +56,7 @@ def __validateSuffix(restli_encoded_str: str, suffix: str):
         )
 
 
-def __restli_unescape(value: str, reduced: bool):
+def _restli_unescape(value: str, reduced: bool):
     if not reduced:
         value = unquote(value)
     elif re.search(reduced_decode_special_chars_pattern, value):
@@ -68,7 +68,7 @@ def __restli_unescape(value: str, reduced: bool):
     return value
 
 
-def __find_last_right_bracket(value: str, pos: int) -> int:
+def _find_last_right_bracket(value: str, pos: int) -> int:
     """
     Returns the index of the last right, matching bracket, starting from specified index.
     For example, consider value = "List(1,(k:v))".
@@ -111,21 +111,21 @@ def __find_last_right_bracket(value: str, pos: int) -> int:
     return idx
 
 
-def __internal_decode(restli_encoded_str: str, reduced: bool):
+def _internal_decode(restli_encoded_str: str, reduced: bool):
     if (restli_encoded_str is None) or (restli_encoded_str == "''"):
         restli_encoded_str = ""
 
     if restli_encoded_str.startswith(LIST_PREFIX):
-        __validateSuffix(restli_encoded_str, LIST_SUFFIX)
-        return __decode_list(restli_encoded_str[5:-1], reduced)
+        _validateSuffix(restli_encoded_str, LIST_SUFFIX)
+        return _decode_list(restli_encoded_str[5:-1], reduced)
     elif restli_encoded_str.startswith(OBJ_PREFIX):
-        __validateSuffix(restli_encoded_str, OBJ_SUFFIX)
-        return __decode_object(restli_encoded_str[1:-1], reduced)
+        _validateSuffix(restli_encoded_str, OBJ_SUFFIX)
+        return _decode_object(restli_encoded_str[1:-1], reduced)
     else:
-        return __restli_unescape(restli_encoded_str, reduced)
+        return _restli_unescape(restli_encoded_str, reduced)
 
 
-def __decode_list(restli_encoded_str: str, reduced: bool) -> List[Any]:
+def _decode_list(restli_encoded_str: str, reduced: bool) -> List[Any]:
     """
     Decodes a Rest.li-encoded string to a list
 
@@ -147,9 +147,9 @@ def __decode_list(restli_encoded_str: str, reduced: bool) -> List[Any]:
             restli_encoded_str[idx:].startswith(OBJ_PREFIX)
         ):
             # If we encounter a List or Object as one of the current list's entries, append the decoded value
-            right_bracket_idx = __find_last_right_bracket(restli_encoded_str, idx)
+            right_bracket_idx = _find_last_right_bracket(restli_encoded_str, idx)
             decoded_list.append(
-                __internal_decode(
+                _internal_decode(
                     restli_encoded_str[idx : right_bracket_idx + 1], reduced
                 )
             )
@@ -162,7 +162,7 @@ def __decode_list(restli_encoded_str: str, reduced: bool) -> List[Any]:
             if end_idx < 0:
                 end_idx = len(restli_encoded_str)
             decoded_list.append(
-                __restli_unescape(restli_encoded_str[idx:end_idx], reduced)
+                _restli_unescape(restli_encoded_str[idx:end_idx], reduced)
             )
 
             # Move past the comma
@@ -170,7 +170,7 @@ def __decode_list(restli_encoded_str: str, reduced: bool) -> List[Any]:
     return decoded_list
 
 
-def __decode_object(restli_encoded_str: str, reduced: bool) -> Dict[str, Any]:
+def _decode_object(restli_encoded_str: str, reduced: bool) -> Dict[str, Any]:
     """
     Decodes a Rest.li-encoded string to an object.
 
@@ -189,7 +189,7 @@ def __decode_object(restli_encoded_str: str, reduced: bool) -> Dict[str, Any]:
     while idx < len(restli_encoded_str):
         # Get the key value between the start index and key-val separator (:)
         colon_idx = restli_encoded_str.find(OBJ_KEY_VAL_SEP, idx)
-        key = __restli_unescape(restli_encoded_str[idx:colon_idx], reduced)
+        key = _restli_unescape(restli_encoded_str[idx:colon_idx], reduced)
 
         # Move to the next character after the colon
         idx = colon_idx + 1
@@ -198,8 +198,8 @@ def __decode_object(restli_encoded_str: str, reduced: bool) -> Dict[str, Any]:
             restli_encoded_str[idx:].startswith(OBJ_PREFIX)
         ):
             # If we encounter a List or Object as the key's value, decode it
-            right_bracket_idx = __find_last_right_bracket(restli_encoded_str, idx)
-            decoded_object[key] = __internal_decode(
+            right_bracket_idx = _find_last_right_bracket(restli_encoded_str, idx)
+            decoded_object[key] = _internal_decode(
                 restli_encoded_str[idx : right_bracket_idx + 1], reduced
             )
 
@@ -211,7 +211,7 @@ def __decode_object(restli_encoded_str: str, reduced: bool) -> Dict[str, Any]:
             if end_idx < 0:
                 end_idx = len(restli_encoded_str)
 
-            decoded_object[key] = __restli_unescape(
+            decoded_object[key] = _restli_unescape(
                 restli_encoded_str[idx:end_idx], reduced
             )
             # end_idx is the comma index, so move 1 past it

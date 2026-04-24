@@ -96,7 +96,7 @@ class RestliClient:
 
         encoded_query_param_string = encode_query_params_for_get_requests(query_params)
 
-        return self.__send_and_format_response(
+        return self._send_and_format_response(
             restli_method=RESTLI_METHODS.GET,
             resource_path=resource_path,
             path_keys=path_keys,
@@ -147,7 +147,7 @@ class RestliClient:
             query_params_final
         )
 
-        return self.__send_and_format_response(
+        return self._send_and_format_response(
             restli_method=RESTLI_METHODS.BATCH_GET,
             resource_path=resource_path,
             path_keys=path_keys,
@@ -194,7 +194,7 @@ class RestliClient:
         """
         encoded_query_param_string = encode_query_params_for_get_requests(query_params)
 
-        return self.__send_and_format_response(
+        return self._send_and_format_response(
             restli_method=RESTLI_METHODS.GET_ALL,
             resource_path=resource_path,
             path_keys=path_keys,
@@ -255,7 +255,7 @@ class RestliClient:
             final_query_params
         )
 
-        return self.__send_and_format_response(
+        return self._send_and_format_response(
             restli_method=RESTLI_METHODS.FINDER,
             resource_path=resource_path,
             path_keys=path_keys,
@@ -322,7 +322,7 @@ class RestliClient:
             final_query_params
         )
 
-        return self.__send_and_format_response(
+        return self._send_and_format_response(
             restli_method=RESTLI_METHODS.BATCH_FINDER,
             resource_path=resource_path,
             path_keys=path_keys,
@@ -371,7 +371,7 @@ class RestliClient:
 
         encoded_query_param_string = encoder.param_encode(query_params)
 
-        return self.__send_and_format_response(
+        return self._send_and_format_response(
             restli_method=RESTLI_METHODS.CREATE,
             resource_path=resource_path,
             path_keys=path_keys,
@@ -431,7 +431,7 @@ class RestliClient:
         encoded_query_param_string = encoder.param_encode(query_params)
         request_body = {"elements": entities}
 
-        return self.__send_and_format_response(
+        return self._send_and_format_response(
             restli_method=RESTLI_METHODS.BATCH_CREATE,
             resource_path=resource_path,
             path_keys=path_keys,
@@ -488,7 +488,7 @@ class RestliClient:
 
         encoded_query_param_string = encoder.param_encode(query_params)
 
-        return self.__send_and_format_response(
+        return self._send_and_format_response(
             restli_method=RESTLI_METHODS.UPDATE,
             resource_path=resource_path,
             path_keys=path_keys,
@@ -550,7 +550,7 @@ class RestliClient:
         entities_map = dict(zip(encoded_ids, entities))
         request_body = {"entities": entities_map}
 
-        return self.__send_and_format_response(
+        return self._send_and_format_response(
             restli_method=RESTLI_METHODS.BATCH_UPDATE,
             resource_path=resource_path,
             path_keys=path_keys,
@@ -604,7 +604,7 @@ class RestliClient:
 
         request_body = {"patch": {"$set": patch_set_object}}
 
-        return self.__send_and_format_response(
+        return self._send_and_format_response(
             restli_method=RESTLI_METHODS.PARTIAL_UPDATE,
             resource_path=resource_path,
             path_keys=path_keys,
@@ -671,7 +671,7 @@ class RestliClient:
         }
         request_body = {"entities": entities_map}
 
-        return self.__send_and_format_response(
+        return self._send_and_format_response(
             restli_method=RESTLI_METHODS.BATCH_PARTIAL_UPDATE,
             resource_path=resource_path,
             path_keys=path_keys,
@@ -716,7 +716,7 @@ class RestliClient:
 
         encoded_query_param_string = encoder.param_encode(query_params)
 
-        return self.__send_and_format_response(
+        return self._send_and_format_response(
             restli_method=RESTLI_METHODS.DELETE,
             resource_path=resource_path,
             path_keys=path_keys,
@@ -764,7 +764,7 @@ class RestliClient:
         final_query_params.update({"ids": ids})
         encoded_query_param_string = encoder.param_encode(final_query_params)
 
-        return self.__send_and_format_response(
+        return self._send_and_format_response(
             resource_path=resource_path,
             path_keys=path_keys,
             encoded_query_param_string=encoded_query_param_string,
@@ -823,7 +823,7 @@ class RestliClient:
 
         request_body = action_params if action_params else {}
 
-        return self.__send_and_format_response(
+        return self._send_and_format_response(
             restli_method=RESTLI_METHODS.ACTION,
             resource_path=resource_path,
             path_keys=path_keys,
@@ -834,7 +834,7 @@ class RestliClient:
             formatter=ActionResponseFormatter,
         )
 
-    def __send_and_format_response(
+    def _send_and_format_response(
         self,
         *,
         restli_method: RESTLI_METHODS,
