@@ -10,6 +10,7 @@ class Paging:
         start: Optional[int] = None,
         count: Optional[int] = None,
         total: Optional[int] = None,
+        next_page_token: Optional[str] = None,
     ):
         self.start = start
         """
@@ -26,9 +27,28 @@ class Paging:
         The total number of results available.
         """
 
+        self.next_page_token = next_page_token
+        """
+        An opaque cursor string for cursor-based pagination, returned by versioned APIs (202404+).
+        Pass this value as the `pageToken` query parameter to retrieve the next page.
+        """
+
 
 class BaseRestliResponse(BaseResponse):
-    pass
+    def __init__(
+        self,
+        status_code: int,
+        url: str,
+        headers: Dict[str, str],
+        response: Response,
+        errors: Optional[Any] = None,
+    ):
+        super().__init__(status_code=status_code, headers=headers, url=url, response=response)
+        self.errors = errors
+        """
+        Error details returned by the API, if any. Populated when the response contains
+        a top-level 'errors' field.
+        """
 
 
 class GetResponse(BaseRestliResponse):
@@ -39,8 +59,9 @@ class GetResponse(BaseRestliResponse):
         headers: Dict[str, str],
         response: Response,
         entity: Union[Dict[str, Any], str, int, bool],
+        errors: Optional[Any] = None,
     ) -> None:
-        super().__init__(status_code, headers, url, response)
+        super().__init__(status_code=status_code, headers=headers, url=url, response=response, errors=errors)
         self.entity = entity
         """
         The representation (typically a dictionary) of the retrieved entity, decoded from the 

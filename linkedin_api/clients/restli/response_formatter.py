@@ -38,6 +38,7 @@ class GetResponseFormatter(BaseResponseFormatter[GetResponse]):
             headers=response.headers,
             response=response,
             entity=json_data,
+            errors=json_data.get("errors") if isinstance(json_data, dict) else None,
         )
 
 
@@ -74,10 +75,11 @@ class CollectionResponseFormatter(BaseResponseFormatter[CollectionResponse]):
                 paging.get("start", None),
                 paging.get("count", None),
                 paging.get("total", None),
+                paging.get("nextPageToken", None),
             )
             if paging
             else Paging(),
-            metadata=getattr(json_data, "metadata", None),
+            metadata=json_data.get("metadata", None),
         )
 
 

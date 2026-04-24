@@ -24,20 +24,23 @@ class AuthClient:
 
     Attributes:
         client_id (str): The client ID of the developer application.
-        client_secret (str): The client secret of the developer application.
+        client_secret (Optional[str]): The client secret of the developer application. Optional for public clients (RFC 6749 §2.1).
         redirect_url (Optional[str], optional): The redirect URL. This URL is used in the authorization code flow (3-legged OAuth). Users will be redirected to this URL after authorization. Defaults to None.
         session (requests.Session): The session instance used to make requests to the Auth server. Session attributes can be modified, which will affect all requests.
     """
 
     def __init__(
-        self, client_id: str, client_secret: str, redirect_url: Optional[str] = None
+        self,
+        client_id: str,
+        client_secret: Optional[str] = None,
+        redirect_url: Optional[str] = None,
     ):
         """
         The constructor for the AuthClient class.
 
         Args:
             client_id (str): The client ID of the developer application.
-            client_secret (str): The client secret of the developer application.
+            client_secret (Optional[str]): The client secret of the developer application. Optional for public clients (RFC 6749 §2.1). Defaults to None.
             redirect_url (Optional[str], optional): The redirect URL. This URL is used in the authorization code flow (3-legged OAuth). Users will be redirected to this URL after authorization. Defaults to None.
         """
         self.client_id = client_id
@@ -147,8 +150,9 @@ class AuthClient:
             "grant_type": "refresh_token",
             "refresh_token": refresh_token,
             "client_id": self.client_id,
-            "client_secret": self.client_secret,
         }
+        if self.client_secret is not None:
+            data["client_secret"] = self.client_secret
 
         request = requests.Request(
             method=HTTP_METHODS.POST.value, url=url, headers=headers, data=data
