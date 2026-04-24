@@ -300,7 +300,7 @@ the input request options and method type and expected response.
                 "checked_headers": {"X-RestLi-Method": RESTLI_METHODS.GET_ALL.value},
                 "response_properties": {
                     "elements": [{"name": "A"}, {"name": "B"}],
-                    "paging": {"start": 0, "count": 2, "total": 10},
+                    "paging": {"start": 0, "count": 2, "total": 10, "next_page_token": None},
                 },
             },
         ),
@@ -336,7 +336,7 @@ the input request options and method type and expected response.
                 "checked_headers": {"X-RestLi-Method": RESTLI_METHODS.FINDER.value},
                 "response_properties": {
                     "elements": [{"name": "A"}, {"name": "B"}],
-                    "paging": {"start": 0, "count": 2, "total": 10},
+                    "paging": {"start": 0, "count": 2, "total": 10, "next_page_token": None},
                 },
             },
         ),
